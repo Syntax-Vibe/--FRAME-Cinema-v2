@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111116"><title>FRAME — قاب سینما</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="shell">
+<aside class="side">
+  <a class="brand" href="#discover" aria-label="FRAME home"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span><b>FRAME<span>.</span></b><small>قاب سینما</small></span></a>
+  <div class="nav-label">فضای سینمایی</div>
+  <nav><button class="nav active" data-view="discover"><span class="ico">▦</span> کشف و گالری فیلم<span class="nav-end">⌘ 1</span></button><button class="nav" data-view="assistant"><span class="ico sparkle">✦</span> دستیار هوش مصنوعی<span class="nav-end">⌘ 2</span></button></nav>
+  <div class="side-bottom"><div class="connection"><div class="conn-title"><span class="dot" id="connection-dot"></span> وضعیت سرویس‌ها</div><div id="image-state">تصاویر: در حال بررسی</div><div id="ai-state">هوش مصنوعی: در حال بررسی</div><button id="setup">راهنمای اتصال API ←</button></div><div class="source">MovieLens 100K <span>•</span> FRAME 2.0</div></div>
+</aside>
+<main>
+  <header class="top"><div class="mobile-brand">FRAME<span>.</span></div><div class="breadcrumb"><span>FRAME</span><span class="slash">/</span><strong id="breadcrumb">کشف فیلم</strong></div><div class="top-actions"><button class="icon-btn" id="watchlist-button" title="فهرست تماشا" aria-label="فهرست تماشا">♡ <span id="saved-count">0</span></button><button class="avatar" id="about" title="درباره FRAME" aria-label="درباره FRAME">F</button></div></header>
+  <section id="discover" class="view">
+    <div class="hero">
+      <div class="hero-text"><span class="eyebrow"><i></i> YOUR NEXT FAVORITE FILM</span><h1>فیلم بعدی‌ات<br><em>اینجاست.</em></h1><p>دنیایی از داستان‌ها، از کلاسیک‌های ماندگار تا کشف فیلم‌هایی که با سلیقه تو هم‌خوانی دارند.</p><div class="hero-actions"><button class="primary" id="hero-ai"><span>✦</span> از هوش مصنوعی بپرس</button><button class="secondary" id="explore">مرور فیلم‌ها <span>↓</span></button></div></div>
+      <div class="hero-index"><span>01</span><i></i><span>02</span></div>
+    </div>
+    <div class="section-head" id="catalog"><div><div class="kicker">THE COLLECTION</div><h2>گالری فیلم‌ها</h2><p id="result-label">در حال بارگذاری آرشیو سینما...</p></div><button class="secondary compact" id="toggle-online">جست‌وجوی آنلاین IMDb ↗</button></div>
+    <div class="filter-bar"><label class="searchbox"><span>⌕</span><input id="search" placeholder="نام فیلم را جست‌وجو کنید..." autocomplete="off" aria-label="جست‌وجوی فیلم"><button id="clear-search" title="پاک کردن جست‌وجو" aria-label="پاک کردن جست‌وجو" hidden>×</button></label><select id="sort" aria-label="مرتب‌سازی"><option value="popular">محبوب‌ترین</option><option value="top">بالاترین امتیاز</option><option value="new">جدیدترین آرشیو</option><option value="az">ترتیب الفبا</option></select><button id="filter-toggle" class="secondary compact">☷ فیلترها</button></div>
+    <div class="advanced" id="advanced" hidden><label>حداقل امتیاز<select id="min-rating"><option value="0">همه</option><option value="3">۳ از ۵</option><option value="4">۴ از ۵</option><option value="4.5">۴.۵ از ۵</option></select></label><label>از سال<input id="min-year" type="number" min="1922" max="1998" value="1922"></label><label>تا سال<input id="max-year" type="number" min="1922" max="1998" value="1998"></label><button id="apply-filter" class="primary compact">اعمال فیلتر</button></div>
+    <div id="genres" class="pills"></div><div id="catalog-notice" class="notice" hidden></div>
+    <div id="movie-grid" class="movie-grid" aria-live="polite"></div>
+    <div id="pagination" class="pagination"></div>
+  </section>
+  <section id="assistant" class="view" hidden>
+    <div class="section-head chat-head"><div><div class="kicker">FRAME INTELLIGENCE</div><h2>دستیار سینمایی تو <span class="sparkle">✦</span></h2><p>با گفت‌وگو، فیلم مناسب حال‌وهوایت را پیدا کن.</p></div><button class="secondary compact" id="new-chat">＋ گفت‌وگوی جدید</button></div>
+    <div class="chat-layout"><div class="chat-panel">
+      <div class="chat-status"><div class="orb">✦</div><div><b>FRAME AI</b><small id="chat-mode">در حال بررسی اتصال...</small></div><span class="chat-status-light"></span></div>
+      <div id="messages" class="messages" aria-live="polite"><div id="chat-welcome" class="welcome"><div class="big-orb">✦</div><div class="kicker">MAKE TONIGHT A MOVIE NIGHT</div><h3>امشب چی ببینیم؟</h3><p>ژانری که دوست داری یا حال‌وهوایت را بگو تا فیلم مناسب را پیشنهاد کنم.</p><div class="prompts"><button data-prompt="یک فیلم معمایی و جنایی پیشنهاد بده"> ◈ معمایی و جنایی</button><button data-prompt="چند فیلم کمدی و شاد پیشنهاد بده">☀ فیلم شاد و کمدی</button><button data-prompt="فیلم‌های علمی تخیلی و فضایی پیشنهاد بده">✧ علمی‌تخیلی</button><button data-prompt="چند فیلم عاشقانه و احساسی معرفی کن">♡ عاشقانه و احساسی</button></div></div></div>
+      <form id="chat-form" class="chat-form"><textarea id="prompt" rows="2" maxlength="4000" placeholder="مثلاً یک فیلم جنایی بدون اسپویل..." aria-label="پیام به دستیار سینمایی" required></textarea><button class="primary send" id="send" aria-label="ارسال پیام" type="submit">↑</button></form><p class="chat-foot" id="chat-foot">پیشنهادها ممکن است کامل نباشند. آرشیو محلی فیلم‌های کلاسیک را پوشش می‌دهد.</p>
+    </div><div class="chat-aside"><div class="mini-card"><div class="kicker">PERSONALIZE</div><h3>پیشنهاد بر اساس سلیقه</h3><p>موتور مشارکتی MovieLens بر پایه امتیاز کاربران مشابه، فیلم‌های دیده‌نشده را پیدا می‌کند.</p><label for="profile-id">شناسه کاربر آرشیو (۱ تا ۹۴۳)</label><input type="number" id="profile-id" min="1" max="943" value="1"><button class="primary" id="profile-recs">پیشنهاد اختصاصی ←</button></div><div class="mini-card tip"><span class="big-quote">“</span><h3>هر فیلم، یک جهان تازه.</h3><p>فیلم‌ها را در فهرست تماشا ذخیره کن تا موتور محلی بتواند ژانرهای مورد علاقه‌ات را تشخیص دهد.</p></div></div></div>
+    <div id="ai-results-wrap" hidden><div class="section-head rec-head"><div><div class="kicker">CURATED FOR YOU</div><h2 id="ai-results-title">پیشنهادهای آرشیو</h2></div></div><div class="movie-grid" id="ai-results"></div></div>
+  </section>
+  <footer>FRAME Cinema <span>·</span> اطلاعات آرشیو: MovieLens 100K <span>·</span> امتیازهای آرشیو از ۵</footer>
+</main>
+</div>
+<dialog id="modal"><div class="modal-head"><h3 id="modal-title"></h3><button id="modal-close" class="icon-btn" aria-label="بستن">×</button></div><div id="modal-content"></div></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="/static/app.js" defer></script>
+</body></html>
